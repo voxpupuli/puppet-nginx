@@ -1693,6 +1693,22 @@ describe 'nginx::resource::server' do
             it { is_expected.to contain_nginx__resource__location("#{title}-default").with_raw_prepend(['foo;']) }
           end
 
+          context "when location_custom_cfg_prepend => [ 'if ($foo) { return 403; }' ]" do
+            let :params do
+              default_params.merge(location_custom_cfg_prepend: ['if ($foo) { return 403; }'])
+            end
+
+            it { is_expected.to contain_nginx__resource__location("#{title}-default").with_location_custom_cfg_prepend(['if ($foo) { return 403; }']) }
+          end
+
+          context "when location_custom_cfg_append => [ 'if ($foo) { return 403; }' ]" do
+            let :params do
+              default_params.merge(location_custom_cfg_append: ['if ($foo) { return 403; }'])
+            end
+
+            it { is_expected.to contain_nginx__resource__location("#{title}-default").with_location_custom_cfg_append(['if ($foo) { return 403; }']) }
+          end
+
           context "when location_raw_append => [ 'foo;' ]" do
             let :params do
               default_params.merge(location_raw_append: ['foo;'])

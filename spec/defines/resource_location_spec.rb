@@ -208,6 +208,18 @@ describe 'nginx::resource::location' do
               ],
             },
             {
+              title: 'should contain custom prepended directives as array',
+              attr: 'location_custom_cfg_prepend',
+              value: [
+                'if ($request_method != POST) { return 405; }',
+                'location /bar { return 404; }',
+              ],
+              match: [
+                %r{^    if \(\$request_method != POST\) \{ return 405; \}$},
+                %r{^    location /bar \{ return 404; \}$},
+              ],
+            },
+            {
               title: 'should contain raw_prepend directives',
               attr: 'raw_prepend',
               value: [
@@ -518,6 +530,18 @@ describe 'nginx::resource::location' do
                 %r{^ +test3\s+subtest1 "sub test value1a"},
                 %r{^ +test3\s+subtest1 "sub test value1b"},
                 %r{^ +test3\s+subtest2 "sub test value2"},
+              ],
+            },
+            {
+              title: 'should contain custom appended directives as array',
+              attr: 'location_custom_cfg_append',
+              value: [
+                'if ($request_method != POST) { return 405; }',
+                'location /bar { return 404; }',
+              ],
+              match: [
+                %r{^    if \(\$request_method != POST\) \{ return 405; \}$},
+                %r{^    location /bar \{ return 404; \}$},
               ],
             },
             {
@@ -1444,6 +1468,14 @@ describe 'nginx::resource::location' do
             let(:params) { { ssl: false, server: 'server1', www_root: '/' } }
 
             it { is_expected.not_to contain_concat__fragment("server1-800-#{Digest::MD5.hexdigest('rspec-test')}-ssl") }
+          end
+
+          %w[location_custom_cfg_prepend location_custom_cfg_append].each do |param|
+            context "when #{param} contains a non-string" do
+              let(:params) { { server: 'server1', www_root: '/', param.to_sym => [{ 'foo' => 'bar' }] } }
+
+              it { is_expected.to compile.and_raise_error(%r{parameter '#{param}' variant 2 index 0 expects a String value}) }
+            end
           end
 
           context 'www_root and proxy are set' do
