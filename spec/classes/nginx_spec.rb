@@ -366,7 +366,7 @@ describe 'nginx' do
           end
 
           case facts[:os]['family']
-          when 'RedHat'
+          when 'RedHat', 'Suse'
             it { is_expected.to contain_file('/etc/nginx/nginx.conf').with_content %r{^user nginx;} }
 
             it do
