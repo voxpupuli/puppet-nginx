@@ -169,6 +169,14 @@ class nginx::params {
         }
       }
     }
+    'Suse': {
+      $_module_os_overrides = {
+        # The SLES nginx package ships /var/log/nginx as nginx:nginx 0750 so
+        # that members of the nginx group can read the logs; keep that group
+        # instead of the generic root fallback.
+        'log_group' => 'nginx',
+      }
+    }
     'OpenBSD': {
       $_module_os_overrides = {
         'daemon_user' => 'www',
