@@ -188,7 +188,7 @@
 # @param pcre_jit
 # @param ssl_protocols
 # @param ssl_ciphers
-# @param ssl_ciphersuite
+# @param ssl_ciphersuites
 # @param ssl_dhparam
 # @param ssl_ecdh_curve
 # @param ssl_session_cache
@@ -381,7 +381,7 @@ class nginx (
   Optional[Enum['on', 'off']] $pcre_jit = undef,
   Optional[String] $ssl_protocols = undef,
   Optional[String] $ssl_ciphers = undef,
-  Optional[String] $ssl_ciphersuite = undef,
+  Optional[String] $ssl_ciphersuites = undef,
   Optional[Stdlib::Unixpath] $ssl_dhparam = undef,
   Optional[String] $ssl_ecdh_curve = undef,
   Optional[String] $ssl_session_cache = undef,

@@ -1041,16 +1041,16 @@ describe 'nginx' do
                 match: '  ssl_ciphers               ECDHE-ECDSA-CHACHA20-POLY1305;',
               },
               {
-                title: 'should not set ssl_ciphersuite',
-                attr: 'ssl_ciphersuite',
+                title: 'should not set ssl_ciphersuites',
+                attr: 'ssl_ciphersuites',
                 value: :undef
-                notmatch: '  ssl_conf_command Ciphersuite',
+                notmatch: '  ssl_conf_command Ciphersuites',
               },
               {
-                title: 'should set ssl_ciphers',
-                attr: 'ssl_ciphers',
+                title: 'should set ssl_ciphersuites',
+                attr: 'ssl_ciphersuites',
                 value: 'TLS_CHACHA20_POLY1305_SHA256',
-                match: '  ssl_conf_command Ciphersuite TLS_CHACHA20_POLY1305_SHA256;',
+                match: '  ssl_conf_command Ciphersuites TLS_CHACHA20_POLY1305_SHA256;',
               },
               {
                 title: 'should set ssl_dhparam',
