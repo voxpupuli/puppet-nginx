@@ -214,6 +214,7 @@ The following parameters are available in the `nginx` class:
 * [`pcre_jit`](#-nginx--pcre_jit)
 * [`ssl_protocols`](#-nginx--ssl_protocols)
 * [`ssl_ciphers`](#-nginx--ssl_ciphers)
+* [`ssl_ciphersuite`](#-nginx--ssl_ciphersuite)
 * [`ssl_dhparam`](#-nginx--ssl_dhparam)
 * [`ssl_ecdh_curve`](#-nginx--ssl_ecdh_curve)
 * [`ssl_session_cache`](#-nginx--ssl_session_cache)
@@ -1396,6 +1397,14 @@ Data type: `Optional[String]`
 Default value: `undef`
 
 ##### <a name="-nginx--ssl_ciphers"></a>`ssl_ciphers`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-nginx--ssl_ciphersuite"></a>`ssl_ciphersuite`
 
 Data type: `Optional[String]`
 

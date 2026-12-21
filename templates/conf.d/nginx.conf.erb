@@ -343,6 +343,9 @@ http {
 <% if @ssl_ciphers -%>
   ssl_ciphers               <%= @ssl_ciphers %>;
 <% end -%>
+<% if @ssl_ciphersuite -%>
+  ssl_conf_command Ciphersuite <%= @ssl_ciphers %>;
+<% end -%>
 <% if @ssl_prefer_server_ciphers -%>
   ssl_prefer_server_ciphers <%= @ssl_prefer_server_ciphers %>;
 <% end -%>
