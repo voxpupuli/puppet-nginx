@@ -1043,7 +1043,7 @@ describe 'nginx' do
               {
                 title: 'should not set ssl_ciphersuites',
                 attr: 'ssl_ciphersuites',
-                value: :undef
+                value: :undef,
                 notmatch: '  ssl_conf_command Ciphersuites',
               },
               {
