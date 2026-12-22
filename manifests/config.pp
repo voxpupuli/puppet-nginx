@@ -121,6 +121,7 @@ class nginx::config {
   $http2 = $nginx::http2
   $ssl_buffer_size = $nginx::ssl_buffer_size
   $ssl_ciphers = $nginx::ssl_ciphers
+  $ssl_conf_command = $nginx::ssl_conf_command
   $ssl_crl = $nginx::ssl_crl
   $ssl_dhparam = $nginx::ssl_dhparam
   $ssl_ecdh_curve = $nginx::ssl_ecdh_curve

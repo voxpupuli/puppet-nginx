@@ -343,6 +343,9 @@ http {
 <% if @ssl_ciphers -%>
   ssl_ciphers               <%= @ssl_ciphers %>;
 <% end -%>
+<% @ssl_conf_command.each do |key, value| -%>
+  ssl_conf_command <%= key %> <%= value %>;
+<% end -%>
 <% if @ssl_prefer_server_ciphers -%>
   ssl_prefer_server_ciphers <%= @ssl_prefer_server_ciphers %>;
 <% end -%>
